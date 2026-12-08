@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="My Training — seus treinos, cargas e evolução em um só lugar.">
+<link rel="manifest" href="manifest.json">
+<title>my training</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#151518;--panel2:#1e1e22;--line:#2b2b30;--gold:#d6b36a;--gold2:#f0d69a;--text:#f5f2eb;--muted:#a7a29a;--green:#7dc69a;--red:#d97777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202027 0%,var(--bg) 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 18px}.brand{font-weight:850;letter-spacing:.12em;text-transform:lowercase;font-size:21px}.brand span{color:var(--gold)}.sub{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.iconbtn,.btn,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:10px 13px}.iconbtn{font-size:18px}.hero{border:1px solid #5c4b2b;background:linear-gradient(135deg,#282319,#151515 65%);border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 16px 50px #0006}.hero h1{font-size:27px;margin:8px 0}.gold{color:var(--gold2)}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat b{font-size:23px;display:block;margin-top:5px}.section{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.section h2{font-size:17px;margin:0}.btn.primary{background:linear-gradient(135deg,#e5c77f,#b88d43);border:0;color:#17130b;font-weight:800}.btn.full{width:100%;padding:14px}.btn.small{padding:7px 10px;font-size:13px}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#111114f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}.tab{border:0;background:transparent;color:var(--muted);font-size:11px;flex:1;max-width:120px;padding:9px 3px}.tab.active{background:#30291d;color:var(--gold2)}.tab span{display:block;font-size:18px;margin-bottom:3px}
+.view{display:none}.view.active{display:block}.exercise{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.check{width:25px;height:25px;accent-color:var(--gold);flex-shrink:0}.exmain{flex:1;min-width:0}.exmain b{display:block}.exmain small{color:var(--muted)}.load{width:75px;background:#0d0d0f;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px;text-align:center}
+input,select{background:#0e0e10;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;width:100%;outline:none}label{font-size:12px;color:var(--muted);display:block;margin:12px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill{border-radius:30px;background:#2c261a;color:var(--gold2);font-size:11px;padding:5px 9px}.progress{height:7px;background:#34343a;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{height:100%;display:block;background:linear-gradient(90deg,#a77c36,#f0d69a);width:0}
+.exercise-form{display:grid;grid-template-columns:1fr 70px 70px auto;gap:7px;margin-top:9px}.exercise-form input{padding:9px;font-size:13px}.exercise-form button{padding:6px 9px}.empty{text-align:center;padding:30px 10px;color:var(--muted)}.timer{text-align:center;padding:26px}.timer strong{font-size:58px;letter-spacing:.04em}.photo{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:10px}.history-item{border-bottom:1px solid var(--line);padding:13px 0}.chart{height:160px;display:flex;align-items:end;gap:8px;padding:10px 2px}.barwrap{flex:1;text-align:center;min-width:0}.bar{background:linear-gradient(180deg,#e5c77f,#86602a);border-radius:7px 7px 2px 2px;min-height:3px}.barwrap small{font-size:10px;color:var(--muted)}
+dialog{background:#17171a;color:var(--text);border:1px solid var(--line);border-radius:20px;width:min(92%,520px);padding:20px}dialog::backdrop{background:#000a}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#eee1c3;color:#17130b;padding:10px 15px;border-radius:12px;display:none;font-weight:700;z-index:10}
+@media(min-width:600px){.app{padding-top:25px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">my <span>training</span></div><div class="sub">treine. registre. evolua.</div></div><button class="iconbtn" id="notifyBtn" title="Ativar lembretes">♧</button></header>
+
+<section id="home" class="view active">
+ <div class="hero"><div class="sub gold" id="todayLabel">SEU TREINO DE HOJE</div><h1 id="todayWorkout">Vamos começar?</h1><div class="muted" id="todayMeta">Monte sua ficha e acompanhe sua evolução.</div><div class="progress"><i id="homeProgress"></i></div><div class="row between"><span class="muted" id="progressText">0 exercícios concluídos</span><button class="btn primary" onclick="startWorkout()">Iniciar treino →</button></div></div>
+ <div class="grid"><div class="stat"><span class="muted">Treinos concluídos</span><b id="statWorkouts">0</b></div><div class="stat"><span class="muted">Exercícios feitos</span><b id="statExercises">0</b></div><div class="stat"><span class="muted">Sequência atual</span><b id="statStreak">0 dias</b></div><div class="stat"><span class="muted">Último treino</span><b id="statLast" style="font-size:15px">—</b></div></div>
+ <div class="section"><h2>Seu plano</h2><button class="btn small" onclick="showView('plan')">Editar ficha</button></div><div id="homePlan" class="card"></div>
+ <div class="section"><h2>Atalhos</h2></div><div class="grid"><button class="btn" onclick="showView('history')">📚 Histórico</button><button class="btn" onclick="showView('progress')">📈 Evolução</button></div>
+</section>
+
+<section id="workout" class="view">
+ <div class="section"><div><div class="sub gold">SESSÃO ATIVA</div><h2 id="workoutTitle">Treino</h2></div><button class="btn small" onclick="finishWorkout()">Finalizar</button></div>
+ <div class="card"><div class="row between"><span class="muted">Progresso da sessão</span><b id="sessionCount">0/0</b></div><div class="progress"><i id="sessionProgress"></i></div><div id="exerciseList"></div></div>
+ <div class="section"><h2>Descanso entre séries</h2></div><div class="card timer"><div class="sub">CRONÔMETRO</div><strong id="timerDisplay">01:30</strong><div class="row" style="justify-content:center;margin-top:15px"><button class="btn" onclick="adjustTimer(-15)">−15s</button><button class="btn primary" id="timerToggle" onclick="toggleTimer()">Iniciar</button><button class="btn" onclick="adjustTimer(15)">+15s</button><button class="btn" onclick="resetTimer()">↺</button></div></div>
+</section>
+
+<section id="plan" class="view">
+ <div class="section"><div><div class="sub gold">PERSONALIZE</div><h2>Minha ficha de treino</h2></div><button class="btn primary small" onclick="openAddDay()">+ Treino</button></div>
+ <div id="planDays"></div>
+ <div class="card" style="margin-top:14px;border-color:#75603a">
+  <div class="row between"><div><div class="sub gold">IMPORTAÇÃO INTELIGENTE</div><h3 style="margin:5px 0">Importar treino por foto</h3></div><span style="font-size:25px">📸</span></div>
+  <p class="muted" style="font-size:13px">Fotografe uma ficha impressa ou escolha uma imagem. O app tentará reconhecer exercícios, séries e repetições para você revisar antes de adicionar.</p>
+  <input id="workoutPhotoInput" type="file" accept="image/*" capture="environment" onchange="readWorkoutPhoto(event)">
+  <div id="ocrStatus" class="muted" style="font-size:12px;margin-top:8px"></div>
+  <div id="ocrReview" style="display:none;margin-top:12px">
+   <label>Adicionar os exercícios ao treino</label><select id="ocrTargetDay"></select>
+   <div id="ocrRows"></div>
+   <button class="btn primary full" style="margin-top:12px" onclick="importRecognizedWorkout()">Adicionar exercícios à ficha</button>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Adicionar exercício manualmente</h3><label>Treino</label><select id="addDay"></select><label>Nome do exercício</label><input id="newExercise" placeholder="Ex.: Supino máquina"><div class="formgrid"><div><label>Séries</label><input id="newSets" type="number" min="1" value="3"></div><div><label>Repetições</label><input id="newReps" placeholder="10-12"></div></div><button class="btn primary full" style="margin-top:14px" onclick="addExercise()">Adicionar exercício</button></div>
+</section>
+
+<section id="history" class="view">
+ <div class="section"><div><div class="sub gold">CONSISTÊNCIA</div><h2>Histórico de treinos</h2></div></div><div class="card" id="historyList"></div>
+</section>
+
+<section id="progress" class="view">
+ <div class="section"><div><div class="sub gold">EVOLUÇÃO</div><h2>Seu progresso</h2></div></div>
+ <div class="card"><h3 style="margin-top:0">Treinos por semana</h3><div id="workoutChart" class="chart"></div></div>
+ <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Evolução de carga</h3><label>Exercício</label><select id="loadExercise" onchange="renderLoadChart()"></select><div id="loadChart" class="chart"></div></div>
+ <div class="section"><h2>Fotos da evolução</h2><button class="btn small" onclick="document.getElementById('photoInput').click()">+ Adicionar foto</button></div><input id="photoInput" type="file" accept="image/*" capture="environment" hidden onchange="addPhoto(event)"><div id="photoGallery" class="grid"></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="section"><div><div class="sub gold">PREFERÊNCIAS</div><h2>Lembretes</h2></div></div>
+ <div class="card"><label>Horário principal</label><input type="time" id="reminderTime" value="18:00"><label>Dias de lembrete</label><div class="row" style="flex-wrap:wrap;margin:10px 0" id="daysChecks"></div><button class="btn primary full" onclick="saveReminders()">Salvar lembretes</button><p class="muted" style="font-size:12px">O navegador precisa permitir notificações. Em alguns celulares, os lembretes funcionam melhor quando o aplicativo está instalado e as notificações estão autorizadas.</p><button class="btn full" style="margin-top:8px" onclick="requestNotifications()">Ativar notificações neste aparelho</button></div>
+ <div class="section"><h2>Dados</h2></div><div class="card"><p class="muted">Seus dados ficam salvos neste aparelho/navegador nesta primeira versão.</p><button class="btn full" onclick="exportData()">Exportar meus dados</button><button class="btn full" style="margin-top:8px" onclick="resetApp()">Apagar todos os dados</button></div>
+</section>
+</div>
+<nav class="tabs">
+<button class="tab active" data-view="home" onclick="showView('home')"><span>⌂</span>Início</button>
+<button class="tab" data-view="workout" onclick="startWorkout()"><span>◉</span>Treino</button>
+<button class="tab" data-view="plan" onclick="showView('plan')"><span>▤</span>Ficha</button>
+<button class="tab" data-view="history" onclick="showView('history')"><span>◷</span>Histórico</button>
+<button class="tab" data-view="progress" onclick="showView('progress')"><span>↗</span>Evolução</button>
+<button class="tab" data-view="settings" onclick="showView('settings')"><span>⚙</span>Ajustes</button>
+</nav>
+<div class="toast" id="toast"></div>
+<dialog id="dayDialog"><h3>Novo treino</h3><label>Nome</label><input id="dayName" placeholder="Ex.: Upper A"><div class="row" style="margin-top:15px;justify-content:flex-end"><button class="btn" onclick="dayDialog.close()">Cancelar</button><button class="btn primary" onclick="addDay()">Criar</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const KEY='myTraining_v1';
+const defaultData={days:[{id:'d1',name:'Upper A',exercises:[{id:'e1',name:'Supino máquina',sets:3,reps:'10-12'},{id:'e2',name:'Supino inclinado com halteres',sets:3,reps:'10-12'},{id:'e3',name:'Puxada alta',sets:3,reps:'10-12'},{id:'e4',name:'Remada baixa',sets:3,reps:'10-12'},{id:'e5',name:'Elevação lateral',sets:3,reps:'12-15'},{id:'e6',name:'Tríceps corda',sets:3,reps:'10-12'}]},{id:'d2',name:'Lower A',exercises:[{id:'e7',name:'Leg press',sets:4,reps:'8-12'},{id:'e8',name:'Cadeira extensora',sets:3,reps:'12-15'},{id:'e9',name:'Cadeira flexora',sets:3,reps:'10-12'},{id:'e10',name:'Hip thrust',sets:3,reps:'10-12'},{id:'e11',name:'Panturrilha',sets:4,reps:'12-15'}]},{id:'d3',name:'Upper B',exercises:[{id:'e12',name:'Supino reto',sets:3,reps:'8-12'},{id:'e13',name:'Remada articulada',sets:3,reps:'10-12'},{id:'e14',name:'Desenvolvimento máquina',sets:3,reps:'10-12'},{id:'e15',name:'Rosca direta',sets:3,reps:'10-12'},{id:'e16',name:'Tríceps polia',sets:3,reps:'10-12'}]},{id:'d4',name:'Lower B',exercises:[{id:'e17',name:'Agachamento no smith',sets:3,reps:'8-12'},{id:'e18',name:'Leg press',sets:3,reps:'10-12'},{id:'e19',name:'Cadeira extensora',sets:3,reps:'12-15'},{id:'e20',name:'Mesa flexora',sets:3,reps:'10-12'},{id:'e21',name:'Panturrilha',sets:4,reps:'12-15'}]}],history:[],loads:[],photos:[],reminders:{time:'18:00',days:[1,2,3,4,5]},selectedDay:0};
+let data=loadData(),activeDay=0,checked={},timerSeconds=90,timerInterval=null;
+function loadData(){try{return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaultData)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='progress')renderProgress();if(v==='history')renderHistory();if(v==='plan')renderPlan();if(v==='home')renderHome();window.scrollTo(0,0)}
+function today(){return new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}
+function renderHome(){let d=data.days[data.selectedDay%Math.max(data.days.length,1)];document.getElementById('todayLabel').textContent=today().toUpperCase();document.getElementById('todayWorkout').textContent=d?.name||'Monte seu treino';document.getElementById('todayMeta').textContent=(d?.exercises.length||0)+' exercícios cadastrados';let done=Object.values(checked).filter(Boolean).length,total=d?.exercises.length||0;document.getElementById('homeProgress').style.width=(total?done/total*100:0)+'%';document.getElementById('progressText').textContent=done+' de '+total+' exercícios concluídos';document.getElementById('statWorkouts').textContent=data.history.length;document.getElementById('statExercises').textContent=data.history.reduce((a,h)=>a+h.completed,0);document.getElementById('statLast').textContent=data.history[0]?new Date(data.history[0].date).toLocaleDateString('pt-BR'):'—';document.getElementById('statStreak').textContent=streak()+' dias';document.getElementById('homePlan').innerHTML=data.days.map((x,i)=>`<div class="row between" style="padding:7px 0"><div><b>${esc(x.name)}</b><div class="muted" style="font-size:12px">${x.exercises.length} exercícios</div></div><button class="btn small" onclick="chooseDay(${i})">Selecionar</button></div>`).join('')||'<div class="empty">Adicione seu primeiro treino na aba Ficha.</div>'}
+function streak(){let dates=[...new Set(data.history.map(h=>new Date(h.date).toDateString()))];let n=0,d=new Date();if(!dates.includes(d.toDateString()))d.setDate(d.getDate()-1);while(dates.includes(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
+function chooseDay(i){data.selectedDay=i;save();toast('Treino selecionado')}
+function startWorkout(){if(!data.days.length){showView('plan');toast('Adicione um treino primeiro');return}activeDay=data.selectedDay%data.days.length;checked={};renderSession();showView('workout')}
+function renderSession(){let d=data.days[activeDay];document.getElementById('workoutTitle').textContent=d.name;let count=Object.values(checked).filter(Boolean).length;document.getElementById('sessionCount').textContent=count+'/'+d.exercises.length;document.getElementById('sessionProgress').style.width=(d.exercises.length?count/d.exercises.length*100:0)+'%';document.getElementById('exerciseList').innerHTML=d.exercises.map(e=>`<div class="exercise"><input class="check" type="checkbox" ${checked[e.id]?'checked':''} onchange="toggleExercise('${e.id}',this.checked)"><div class="exmain"><b>${esc(e.name)}</b><small>${e.sets} séries • ${esc(e.reps)} reps</small></div><input class="load" type="number" min="0" step=".5" placeholder="kg" aria-label="Carga em kg" onchange="saveLoad('${e.id}','${esc(e.name)}',this.value)"></div>`).join('')||'<div class="empty">Nenhum exercício cadastrado.</div>'}
+function toggleExercise(id,v){checked[id]=v;renderSession();renderHome()}
+function saveLoad(id,name,val){if(val==='')return;data.loads.push({id,name,weight:Number(val),date:new Date().toISOString()});localStorage.setItem(KEY,JSON.stringify(data));toast('Carga registrada')}
+function finishWorkout(){let d=data.days[activeDay];let completed=Object.values(checked).filter(Boolean).length;if(!completed){toast('Marque pelo menos um exercício');return}data.history.unshift({id:uid(),day:d.name,date:new Date().toISOString(),completed,total:d.exercises.length});save();showView('history');toast('Treino salvo. Mandou bem!')}
+function renderPlan(){document.getElementById('planDays').innerHTML=data.days.map((d,i)=>`<div class="card" style="margin-bottom:10px"><div class="row between"><div><b>${esc(d.name)}</b><div class="muted" style="font-size:12px">${d.exercises.length} exercícios</div></div><div class="row"><button class="btn small" onclick="selectPlan(${i})">Usar</button><button class="btn small" onclick="deleteDay(${i})">✕</button></div></div>${d.exercises.map(e=>`<div class="row between" style="padding:10px 0;border-top:1px solid var(--line);margin-top:8px"><div><b>${esc(e.name)}</b><div class="muted" style="font-size:12px">${e.sets} séries • ${esc(e.reps)} reps</div></div><button class="btn small" onclick="deleteExercise(${i},'${e.id}')">Remover</button></div>`).join('')}</div>`).join('')||'<div class="empty">Nenhum treino cadastrado.</div>';document.getElementById('addDay').innerHTML=data.days.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join('')}
+function openAddDay(){document.getElementById('dayName').value='';document.getElementById('dayDialog').showModal()}
+function addDay(){let n=document.getElementById('dayName').value.trim();if(!n)return toast('Digite um nome');data.days.push({id:uid(),name:n,exercises:[]});data.selectedDay=data.days.length-1;document.getElementById('dayDialog').close();save();toast('Treino criado')}
+function addExercise(){let i=Number(document.getElementById('addDay').value),n=document.getElementById('newExercise').value.trim(),s=Number(document.getElementById('newSets').value)||3,r=document.getElementById('newReps').value.trim()||'10-12';if(!n||!data.days[i])return toast('Preencha o exercício e escolha o treino');data.days[i].exercises.push({id:uid(),name:n,sets:s,reps:r});document.getElementById('newExercise').value='';save();toast('Exercício adicionado')}
+function selectPlan(i){data.selectedDay=i;save();toast('Treino selecionado')}
+function deleteDay(i){if(!confirm('Excluir este treino e seus exercícios?'))return;data.days.splice(i,1);data.selectedDay=0;save()}
+function deleteExercise(i,id){data.days[i].exercises=data.days[i].exercises.filter(e=>e.id!==id);save()}
+function renderHistory(){let el=document.getElementById('historyList');el.innerHTML=data.history.length?data.history.map(h=>`<div class="history-item"><div class="row between"><b>${esc(h.day)}</b><span class="pill">${h.completed}/${h.total} feitos</span></div><div class="muted" style="font-size:12px;margin-top:5px">${new Date(h.date).toLocaleString('pt-BR')}</div></div>`).join(''):'<div class="empty">Seus treinos concluídos aparecerão aqui.</div>'}
+function renderProgress(){let weeks=[];for(let i=5;i>=0;i--){let start=new Date();start.setDate(start.getDate()-start.getDay()-7*i);let end=new Date(start);end.setDate(start.getDate()+7);let count=data.history.filter(h=>new Date(h.date)>=start&&new Date(h.date)<end).length;weeks.push({label:'S'+(6-i),count})}let max=Math.max(1,...weeks.map(w=>w.count));document.getElementById('workoutChart').innerHTML=weeks.map(w=>`<div class="barwrap"><div class="bar" style="height:${Math.max(3,w.count/max*115)}px"></div><small>${w.label}<br>${w.count}</small></div>`).join('');let names=[...new Set(data.loads.map(x=>x.name))];document.getElementById('loadExercise').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');renderLoadChart();document.getElementById('photoGallery').innerHTML=data.photos.map(p=>`<div><img class="photo" src="${p.data}" alt="Foto de evolução"><button class="btn small" style="margin-top:5px" onclick="deletePhoto('${p.id}')">Excluir</button><div class="muted" style="font-size:11px">${new Date(p.date).toLocaleDateString('pt-BR')}</div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">Adicione fotos para acompanhar sua evolução.</div>'}
+function renderLoadChart(){let name=document.getElementById('loadExercise').value,items=data.loads.filter(x=>x.name===name).slice(-8);let max=Math.max(1,...items.map(x=>x.weight));document.getElementById('loadChart').innerHTML=items.length?items.map(x=>`<div class="barwrap"><div class="bar" style="height:${Math.max(3,x.weight/max*115)}px"></div><small>${x.weight}kg<br>${new Date(x.date).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</small></div>`).join(''):'<div class="empty" style="width:100%">Registre cargas durante os treinos para ver sua evolução.</div>'}
+function addPhoto(ev){let f=ev.target.files[0];if(!f)return;if(f.size>2.5*1024*1024){toast('Escolha uma foto de até 2,5 MB');return}let r=new FileReader();r.onload=()=>{data.photos.unshift({id:uid(),date:new Date().toISOString(),data:r.result});save();showView('progress');toast('Foto adicionada')};r.readAsDataURL(f);ev.target.value=''}
+function deletePhoto(id){data.photos=data.photos.filter(p=>p.id!==id);save()}
+function fmtTimer(){let m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function toggleTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;document.getElementById('timerToggle').textContent='Continuar';return}document.getElementById('timerToggle').textContent='Pausar';timerInterval=setInterval(()=>{timerSeconds--;fmtTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;document.getElementById('timerToggle').textContent='Iniciar';timerSeconds=0;if('vibrate'in navigator)navigator.vibrate([300,100,300]);toast('Descanso finalizado!');}},1000)}
+function adjustTimer(n){timerSeconds=Math.max(0,timerSeconds+n);fmtTimer()}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerSeconds=90;fmtTimer();document.getElementById('timerToggle').textContent='Iniciar'}
+async function requestNotifications(){if(!('Notification'in window)){toast('Notificações não suportadas neste navegador');return}let p=await Notification.requestPermission();toast(p==='granted'?'Notificações autorizadas':'Permissão não concedida')}
+function renderSettings(){document.getElementById('reminderTime').value=data.reminders.time;document.getElementById('daysChecks').innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((d,i)=>`<label style="display:flex;align-items:center;gap:5px;margin:0"><input style="width:auto" type="checkbox" value="${i}" ${data.reminders.days.includes(i)?'checked':''}>${d}</label>`).join('')}
+function saveReminders(){data.reminders.time=document.getElementById('reminderTime').value;data.reminders.days=[...document.querySelectorAll('#daysChecks input:checked')].map(x=>Number(x.value));save();toast('Preferências salvas')}
+function scheduleReminder(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),[h,m]=data.reminders.time.split(':').map(Number);if(data.reminders.days.includes(now.getDay())&&now.getHours()===h&&now.getMinutes()===m)new Notification('Hora do My Training 💪',{body:'Seu treino está esperando por você! Abra o aplicativo para começar.'})}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-training-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function resetApp(){if(!confirm('Isso apagará todos os seus treinos, histórico e fotos deste aparelho. Continuar?'))return;localStorage.removeItem(KEY);data=structuredClone(defaultData);checked={};save();toast('Dados apagados')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let recognizedExercises=[];
+async function readWorkoutPhoto(ev){
+ const file=ev.target.files&&ev.target.files[0]; if(!file)return;
+ const status=document.getElementById('ocrStatus'), review=document.getElementById('ocrReview');
+ review.style.display='none';
+ if(!window.Tesseract){status.textContent='Não foi possível carregar o leitor de imagens. Verifique sua conexão e tente novamente.';return}
+ status.textContent='Lendo a foto… isso pode levar alguns segundos.';
+ try{
+  const result=await Tesseract.recognize(file,'por+eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='Reconhecendo texto: '+Math.round((m.progress||0)*100)+'%'}});
+  const raw=result.data.text||'';
+  recognizedExercises=parseWorkoutText(raw);
+  if(!recognizedExercises.length){
+   status.textContent='Não encontrei exercícios com segurança. Tente uma foto mais nítida, bem iluminada e com a ficha inteira visível.';
+   return;
+  }
+  document.getElementById('ocrTargetDay').innerHTML=data.days.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join('');
+  document.getElementById('ocrRows').innerHTML=recognizedExercises.map((x,i)=>`<div class="card" style="padding:10px;margin-top:8px"><div class="formgrid"><div style="grid-column:1/-1"><label>Exercício ${i+1}</label><input id="ocrName${i}" value="${esc(x.name)}"></div><div><label>Séries</label><input id="ocrSets${i}" type="number" min="1" value="${x.sets}"></div><div><label>Repetições</label><input id="ocrReps${i}" value="${esc(x.reps)}"></div></div></div>`).join('');
+  review.style.display='block';
+  status.textContent=recognizedExercises.length+' possível(is) exercício(s) encontrado(s). Confira os campos antes de importar.';
+ }catch(err){status.textContent='Ocorreu um erro ao ler a imagem. Tente novamente com outra foto.'}
+}
+function parseWorkoutText(raw){
+ const lines=raw.split(/\r?\n/).map(x=>x.replace(/[•|]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+ const found=[];
+ for(const line of lines){
+  if(line.length<3||line.length>100)continue;
+  if(/^(treino|ficha|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo|exercício|exercicio|séries|series|repetições|repeticoes)$/i.test(line))continue;
+  const setsMatch=line.match(/(\d{1,2})\s*[xX×]\s*(\d{1,3}(?:\s*[-–]\s*\d{1,3})?)/);
+  const setsRep=line.match(/(\d{1,2})\s*(?:séries|series)\s*[,;:-]?\s*(\d{1,3}(?:\s*[-–]\s*\d{1,3})?)\s*(?:reps|repetições|repeticoes)?/i);
+  let sets=3,reps='10-12',name=line;
+  const m=setsMatch||setsRep;
+  if(m){sets=Math.max(1,Math.min(10,Number(m[1])||3));reps=m[2].replace(/\s/g,'');name=line.replace(m[0],'').replace(/[-,:;()]+$/,'').trim()}
+  name=name.replace(/^\d+[\).\-]\s*/,'').trim();
+  if(name.length<3)continue;
+  if(/^(kg|carga|descanso|intervalo|observação|observacao)/i.test(name))continue;
+  if(found.some(x=>x.name.toLowerCase()===name.toLowerCase()))continue;
+  found.push({name,sets,reps});
+ }
+ return found.slice(0,35);
+}
+function importRecognizedWorkout(){
+ const idx=Number(document.getElementById('ocrTargetDay').value),day=data.days[idx];
+ if(!day)return toast('Escolha um treino para importar');
+ let added=0;
+ recognizedExercises.forEach((x,i)=>{
+  const name=document.getElementById('ocrName'+i)?.value.trim();
+  const sets=Number(document.getElementById('ocrSets'+i)?.value)||3;
+  const reps=document.getElementById('ocrReps'+i)?.value.trim()||'10-12';
+  if(name){day.exercises.push({id:uid(),name,sets,reps});added++}
+ });
+ save();recognizedExercises=[];document.getElementById('ocrReview').style.display='none';document.getElementById('ocrStatus').textContent='';
+ document.getElementById('workoutPhotoInput').value='';
+ toast(added+' exercício(s) adicionado(s) à ficha');
+}
+
+function renderAll(){renderHome();renderPlan();renderHistory();renderProgress();renderSettings()}
+renderAll();fmtTimer();setInterval(scheduleReminder,30000);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
