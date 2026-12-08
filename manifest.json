@@ -1,7 +1,7 @@
 {
   "name": "My Training",
   "short_name": "My Training",
-  "description": "Treinos, cardio e evolução em um só lugar.",
+  "description": "Treinos, cardio e evolução em um só lugar. Versão 4.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
