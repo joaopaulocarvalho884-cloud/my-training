@@ -1,0 +1,14 @@
+name: My Training - Lembretes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar agendador
+        run: echo "My Training - Agendador iniciado"
