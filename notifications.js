@@ -288,3 +288,74 @@
     setup();
   }
 })();
+async function connectReminderCloud() {
+  const app = window.trainingFirebaseApp;
+  if (!app) return;
+
+  const authSdk = await import(
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+  );
+
+  const dbSdk = await import(
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+  );
+
+  const auth = authSdk.getAuth(app);
+  const db = dbSdk.getFirestore(app);
+
+  const button = document.getElementById("savePush");
+  const status = document.getElementById("pushStatus");
+
+  if (!button || !status) return;
+
+  const originalSave = button.onclick;
+
+  button.onclick = async () => {
+    originalSave();
+
+    if (!status.textContent.startsWith("✓")) return;
+
+    try {
+      const user = auth.currentUser;
+
+      if (!user) {
+        throw new Error("Entre na sua conta primeiro.");
+      }
+
+      const token = localStorage.getItem(
+        "myTrainingPushToken"
+      );
+
+      if (!token) {
+        throw new Error("Ative as notificações primeiro.");
+      }
+
+      const prefs = JSON.parse(
+        localStorage.getItem("myTrainingReminderPrefs")
+      );
+
+      status.textContent = "Salvando na sua conta...";
+
+      await dbSdk.setDoc(
+        dbSdk.doc(db, "reminders", user.uid),
+        {
+          ...prefs,
+          token: token,
+          updatedAt: dbSdk.serverTimestamp()
+        },
+        { merge: true }
+      );
+
+      status.textContent =
+        "✓ Preferências salvas na sua conta!";
+
+    } catch (error) {
+      status.textContent =
+        "Erro ao sincronizar: " + error.message;
+    }
+  };
+}
+
+setTimeout(() => {
+  connectReminderCloud().catch(console.error);
+}, 1500);
