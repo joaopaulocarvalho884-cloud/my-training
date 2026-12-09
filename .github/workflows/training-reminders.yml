@@ -2,38 +2,152 @@ name: My Training - Lembretes
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: read
 
+concurrency:
+  group: training-reminders
+  cancel-in-progress: false
+
 jobs:
   reminders:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+
     steps:
       - name: Instalar Firebase Admin
         run: npm install firebase-admin
 
-      - name: Testar conexao Firebase
+      - name: Enviar lembretes
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           node <<'EOF'
           const { initializeApp, cert } = require('firebase-admin/app');
           const { getFirestore } = require('firebase-admin/firestore');
+          const { getMessaging } = require('firebase-admin/messaging');
+
+          const app = initializeApp({
+            credential: cert(
+              JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+            )
+          });
+
+          const db = getFirestore(app);
+          const messaging = getMessaging(app);
+
+          function minutes(time) {
+            const [h, m] = String(time).split(':').map(Number);
+            return h * 60 + m;
+          }
 
           async function main() {
-            const app = initializeApp({
-              credential: cert(
-                JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-              )
-            });
+            const snapshot = await db.collection('reminders').get();
 
-            await getFirestore(app).listCollections();
-            console.log('Firebase conectado com sucesso!');
+            for (const doc of snapshot.docs) {
+              try {
+                const p = doc.data();
+                if (!p.token) continue;
+
+                const parts = new Intl.DateTimeFormat('en-US', {
+                  timeZone: p.timezone || 'America/Fortaleza',
+                  year: 'numeric',
+                  month: '2-digit',
+                  day: '2-digit',
+                  weekday: 'short',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hourCycle: 'h23'
+                }).formatToParts(new Date());
+
+                const t = Object.fromEntries(
+                  parts.map(x => [x.type, x.value])
+                );
+
+                const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
+                  .indexOf(t.weekday);
+
+                const date = `${t.year}-${t.month}-${t.day}`;
+                const now = Number(t.hour) * 60 + Number(t.minute);
+
+                async function send(title, body, field, key) {
+                  if (p[field] === key) return;
+
+                  await messaging.send({
+                    token: p.token,
+                    data: {
+                      title,
+                      body,
+                      tag: field
+                    },
+                    webpush: {
+                      headers: { TTL: '600' }
+                    }
+                  });
+
+                  await doc.ref.update({ [field]: key });
+                  console.log('Lembrete enviado.');
+                }
+
+                if (
+                  p.workoutEnabled === true &&
+                  Array.isArray(p.days) &&
+                  p.days.includes(day)
+                ) {
+                  const target = minutes(p.workoutTime);
+
+                  if (now >= target && now < target + 30) {
+                    await send(
+                      'My Training - Treino',
+                      'Hora de treinar! Vamos evoluir hoje?',
+                      'lastWorkoutReminder',
+                      date
+                    );
+                  }
+                }
+
+                if (p.waterEnabled === true) {
+                  const start = minutes(p.waterStart);
+                  const end = minutes(p.waterEnd);
+                  const interval = Number(p.waterInterval);
+
+                  if (
+                    [30,60,120,180].includes(interval) &&
+                    now >= start &&
+                    now <= end
+                  ) {
+                    const slot = Math.floor(
+                      (now - start) / interval
+                    );
+
+                    const key = `${date}-${slot}`;
+
+                    await send(
+                      'My Training - Hidratação',
+                      'Hora de beber água!',
+                      'lastWaterReminder',
+                      key
+                    );
+                  }
+                }
+
+              } catch (error) {
+                console.error(
+                  'Falha ao enviar lembrete:',
+                  error.code || 'erro'
+                );
+                process.exitCode = 1;
+              }
+            }
+
+            console.log('Verificação concluída.');
           }
 
           main().catch(() => {
-            console.error('Falha na conexao com Firebase.');
+            console.error('Falha na verificação.');
             process.exitCode = 1;
           });
           EOF
