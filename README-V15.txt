@@ -1,0 +1,1 @@
+V15: envie todos os arquivos desta pasta diretamente à raiz main do GitHub. Não envie firestore.rules ao GitHub; mantenha regras existentes no Firebase. Catálogo local: 42 exercícios, 12 imagens de alimentação. Não há busca externa. Ilustrações de IA são referências, não validação técnica profissional.
