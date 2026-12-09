@@ -1,0 +1,122 @@
+[
+  {
+    "nome": "Desenvolvimento barra",
+    "imagem": "03-ombros-desenvolvimento-barra.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Desenvolvimento halteres",
+    "imagem": "03-ombros-desenvolvimento-halteres.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Desenvolvimento máquina",
+    "imagem": "03-ombros-desenvolvimento-maquina.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Desenvolvimento Arnold",
+    "imagem": "03-ombros-desenvolvimento-arnold.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação lateral halteres",
+    "imagem": "03-ombros-elevacao-lateral-halteres.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação lateral polia",
+    "imagem": "03-ombros-elevacao-lateral-polia.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação lateral máquina",
+    "imagem": "03-ombros-elevacao-lateral-maquina.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação frontal halteres",
+    "imagem": "03-ombros-elevacao-frontal-halteres.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação frontal barra",
+    "imagem": "03-ombros-elevacao-frontal-barra.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação frontal polia",
+    "imagem": "03-ombros-elevacao-frontal-polia.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Crucifixo inverso máquina",
+    "imagem": "03-ombros-crucifixo-inverso-maquina.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Crucifixo inverso halteres",
+    "imagem": "03-ombros-crucifixo-inverso-halteres.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Crucifixo inverso polia",
+    "imagem": "03-ombros-crucifixo-inverso-polia.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Remada alta barra",
+    "imagem": "03-ombros-remada-alta-barra.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Remada alta halteres",
+    "imagem": "03-ombros-remada-alta-halteres.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Remada alta polia",
+    "imagem": "03-ombros-remada-alta-polia.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Face pull",
+    "imagem": "03-ombros-face-pull.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Encolhimento halteres",
+    "imagem": "03-ombros-encolhimento-halteres.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Encolhimento barra",
+    "imagem": "03-ombros-encolhimento-barra.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Encolhimento máquina",
+    "imagem": "03-ombros-encolhimento-maquina.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Desenvolvimento unilateral",
+    "imagem": "03-ombros-desenvolvimento-unilateral.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação 45 graus",
+    "imagem": "03-ombros-elevacao-45-graus.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação Y polia",
+    "imagem": "03-ombros-elevacao-y-polia.jpg",
+    "grupo": "ombros"
+  },
+  {
+    "nome": "Elevação T polia",
+    "imagem": "03-ombros-elevacao-t-polia.jpg",
+    "grupo": "ombros"
+  }
+]

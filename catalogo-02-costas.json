@@ -1,0 +1,152 @@
+[
+  {
+    "nome": "Puxada frontal",
+    "imagem": "02-costas-puxada-frontal.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Puxada neutra",
+    "imagem": "02-costas-puxada-neutra.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Puxada supinada",
+    "imagem": "02-costas-puxada-supinada.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Barra fixa pronada",
+    "imagem": "02-costas-barra-fixa-pronada.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Barra fixa supinada",
+    "imagem": "02-costas-barra-fixa-supinada.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Barra fixa neutra",
+    "imagem": "02-costas-barra-fixa-neutra.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada curvada barra",
+    "imagem": "02-costas-remada-curvada-barra.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada curvada halteres",
+    "imagem": "02-costas-remada-curvada-halteres.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada unilateral halter",
+    "imagem": "02-costas-remada-unilateral-halter.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada unilateral polia",
+    "imagem": "02-costas-remada-unilateral-polia.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada baixa polia",
+    "imagem": "02-costas-remada-baixa-polia.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada sentada máquina",
+    "imagem": "02-costas-remada-sentada-maquina.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada cavalinho",
+    "imagem": "02-costas-remada-cavalinho.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada serrote",
+    "imagem": "02-costas-remada-serrote.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada máquina articulada",
+    "imagem": "02-costas-remada-maquina-articulada.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada alta barra",
+    "imagem": "02-costas-remada-alta-barra.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Puxada máquina",
+    "imagem": "02-costas-puxada-maquina.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Pullover polia",
+    "imagem": "02-costas-pullover-polia.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Pullover halter",
+    "imagem": "02-costas-pullover-halter.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Levantamento terra",
+    "imagem": "02-costas-levantamento-terra.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Terra romeno",
+    "imagem": "02-costas-terra-romeno.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Hiperextensão lombar",
+    "imagem": "02-costas-hiperextensao-lombar.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Good morning",
+    "imagem": "02-costas-good-morning.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Encolhimento barra",
+    "imagem": "02-costas-encolhimento-barra.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Encolhimento halteres",
+    "imagem": "02-costas-encolhimento-halteres.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Encolhimento máquina",
+    "imagem": "02-costas-encolhimento-maquina.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada alta máquina",
+    "imagem": "02-costas-remada-alta-maquina.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Face pull",
+    "imagem": "02-costas-face-pull.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada invertida",
+    "imagem": "02-costas-remada-invertida.jpg",
+    "grupo": "costas"
+  },
+  {
+    "nome": "Remada Smith",
+    "imagem": "02-costas-remada-smith.jpg",
+    "grupo": "costas"
+  }
+]
