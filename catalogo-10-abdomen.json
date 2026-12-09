@@ -1,0 +1,152 @@
+[
+  {
+    "nome": "Abdominal tradicional",
+    "imagem": "10-abdomen-abdominal-tradicional.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal infra",
+    "imagem": "10-abdomen-abdominal-infra.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal reverso",
+    "imagem": "10-abdomen-abdominal-reverso.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal bicicleta",
+    "imagem": "10-abdomen-abdominal-bicicleta.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal oblíquo",
+    "imagem": "10-abdomen-abdominal-obliquo.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal cruzado",
+    "imagem": "10-abdomen-abdominal-cruzado.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha frontal",
+    "imagem": "10-abdomen-prancha-frontal.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha lateral",
+    "imagem": "10-abdomen-prancha-lateral.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha com toque no ombro",
+    "imagem": "10-abdomen-prancha-com-toque-no-ombro.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha dinâmica",
+    "imagem": "10-abdomen-prancha-dinamica.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha alta",
+    "imagem": "10-abdomen-prancha-alta.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha com elevação de perna",
+    "imagem": "10-abdomen-prancha-com-elevacao-de-perna.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Escalador",
+    "imagem": "10-abdomen-escalador.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal na polia",
+    "imagem": "10-abdomen-abdominal-na-polia.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal na máquina",
+    "imagem": "10-abdomen-abdominal-na-maquina.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Elevação de pernas na barra",
+    "imagem": "10-abdomen-elevacao-de-pernas-na-barra.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Elevação de pernas suspenso",
+    "imagem": "10-abdomen-elevacao-de-pernas-suspenso.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Toque nos pés",
+    "imagem": "10-abdomen-toque-nos-pes.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal em V",
+    "imagem": "10-abdomen-abdominal-em-v.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal canivete",
+    "imagem": "10-abdomen-abdominal-canivete.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal russo",
+    "imagem": "10-abdomen-abdominal-russo.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal com bola medicinal",
+    "imagem": "10-abdomen-abdominal-com-bola-medicinal.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal declinado",
+    "imagem": "10-abdomen-abdominal-declinado.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal na bola suíça",
+    "imagem": "10-abdomen-abdominal-na-bola-suica.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Roda abdominal",
+    "imagem": "10-abdomen-roda-abdominal.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal na barra fixa joelhos",
+    "imagem": "10-abdomen-abdominal-na-barra-fixa-joelhos.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal na barra fixa pernas estendidas",
+    "imagem": "10-abdomen-abdominal-na-barra-fixa-pernas-estendidas.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Abdominal isométrico",
+    "imagem": "10-abdomen-abdominal-isometrico.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Escalador lateral",
+    "imagem": "10-abdomen-escalador-lateral.jpg",
+    "grupo": "abdomen"
+  },
+  {
+    "nome": "Prancha com abertura de pernas",
+    "imagem": "10-abdomen-prancha-com-abertura-de-pernas.jpg",
+    "grupo": "abdomen"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "nome": "Cadeira extensora",
+    "imagem": "06-quadriceps-cadeira-extensora.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento livre",
+    "imagem": "06-quadriceps-agachamento-livre.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento Smith",
+    "imagem": "06-quadriceps-agachamento-smith.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Leg press 45",
+    "imagem": "06-quadriceps-leg-press-45.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Hack squat",
+    "imagem": "06-quadriceps-hack-squat.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento frontal",
+    "imagem": "06-quadriceps-agachamento-frontal.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento goblet",
+    "imagem": "06-quadriceps-agachamento-goblet.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento sumô",
+    "imagem": "06-quadriceps-agachamento-sumo.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento búlgaro",
+    "imagem": "06-quadriceps-agachamento-bulgaro.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Avanço",
+    "imagem": "06-quadriceps-avanco.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Passada",
+    "imagem": "06-quadriceps-passada.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Subida banco",
+    "imagem": "06-quadriceps-subida-banco.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Sissy squat",
+    "imagem": "06-quadriceps-sissy-squat.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento V squat",
+    "imagem": "06-quadriceps-agachamento-v-squat.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento cinturão",
+    "imagem": "06-quadriceps-agachamento-cinturao.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Cadeira extensora unilateral",
+    "imagem": "06-quadriceps-cadeira-extensora-unilateral.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento barra hexagonal",
+    "imagem": "06-quadriceps-agachamento-barra-hexagonal.jpg",
+    "grupo": "quadriceps"
+  },
+  {
+    "nome": "Agachamento Jones",
+    "imagem": "06-quadriceps-agachamento-jones.jpg",
+    "grupo": "quadriceps"
+  }
+]
