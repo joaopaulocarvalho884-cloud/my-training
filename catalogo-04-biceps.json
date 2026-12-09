@@ -1,0 +1,122 @@
+[
+  {
+    "nome": "Rosca direta barra",
+    "imagem": "04-biceps-rosca-direta-barra.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca direta halteres",
+    "imagem": "04-biceps-rosca-direta-halteres.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca alternada halteres",
+    "imagem": "04-biceps-rosca-alternada-halteres.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca Scott barra",
+    "imagem": "04-biceps-rosca-scott-barra.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca Scott halteres",
+    "imagem": "04-biceps-rosca-scott-halteres.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca Scott máquina",
+    "imagem": "04-biceps-rosca-scott-maquina.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca inclinada halteres",
+    "imagem": "04-biceps-rosca-inclinada-halteres.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca polia barra reta",
+    "imagem": "04-biceps-rosca-polia-barra-reta.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca polia corda",
+    "imagem": "04-biceps-rosca-polia-corda.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca polia barra W",
+    "imagem": "04-biceps-rosca-polia-barra-w.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca concentrada",
+    "imagem": "04-biceps-rosca-concentrada.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca martelo halteres",
+    "imagem": "04-biceps-rosca-martelo-halteres.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca martelo corda",
+    "imagem": "04-biceps-rosca-martelo-corda.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca martelo cruzada",
+    "imagem": "04-biceps-rosca-martelo-cruzada.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca máquina",
+    "imagem": "04-biceps-rosca-maquina.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca direta barra W",
+    "imagem": "04-biceps-rosca-direta-barra-w.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca spider",
+    "imagem": "04-biceps-rosca-spider.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca Scott unilateral",
+    "imagem": "04-biceps-rosca-scott-unilateral.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca alternada polia",
+    "imagem": "04-biceps-rosca-alternada-polia.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca sentada máquina",
+    "imagem": "04-biceps-rosca-sentada-maquina.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca unilateral polia",
+    "imagem": "04-biceps-rosca-unilateral-polia.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca polia alta",
+    "imagem": "04-biceps-rosca-polia-alta.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca arrasto",
+    "imagem": "04-biceps-rosca-arrasto.jpg",
+    "grupo": "biceps"
+  },
+  {
+    "nome": "Rosca Zottman",
+    "imagem": "04-biceps-rosca-zottman.jpg",
+    "grupo": "biceps"
+  }
+]
