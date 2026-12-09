@@ -10,5 +10,26 @@ jobs:
   reminders:
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar agendador
-        run: echo "My Training - Agendador iniciado"
+      - name: Instalar Firebase Admin
+        run: npm install firebase-admin
+
+      - name: Testar conexao Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          node <<'EOF'
+          const admin = require('firebase-admin');
+          admin.initializeApp({
+            credential: admin.credential.cert(
+              JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+            )
+          });
+          async function main() {
+            await admin.firestore().listCollections();
+            console.log('Firebase conectado com sucesso!');
+          }
+          main().catch(() => {
+            console.error('Falha na conexao com Firebase.');
+            process.exitCode = 1;
+          });
+          EOF
