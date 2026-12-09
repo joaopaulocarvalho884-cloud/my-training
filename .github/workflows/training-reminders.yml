@@ -18,16 +18,20 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           node <<'EOF'
-          const admin = require('firebase-admin');
-          admin.initializeApp({
-            credential: admin.credential.cert(
-              JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-            )
-          });
+          const { initializeApp, cert } = require('firebase-admin/app');
+          const { getFirestore } = require('firebase-admin/firestore');
+
           async function main() {
-            await admin.firestore().listCollections();
+            const app = initializeApp({
+              credential: cert(
+                JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
+              )
+            });
+
+            await getFirestore(app).listCollections();
             console.log('Firebase conectado com sucesso!');
           }
+
           main().catch(() => {
             console.error('Falha na conexao com Firebase.');
             process.exitCode = 1;
