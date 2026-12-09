@@ -1,0 +1,1 @@
+Envie os arquivos extraídos para a raiz da branch main. Inclui 30 imagens novas e integração ao catálogo. Imagens geradas por IA, não validadas por profissional. Outros grupos mantêm catálogo anterior. Não substitua regras Firestore no console.

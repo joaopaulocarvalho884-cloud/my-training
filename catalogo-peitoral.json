@@ -1,0 +1,122 @@
+[
+  {
+    "nome": "Supino reto barra",
+    "imagem": "supino-reto-barra.jpg"
+  },
+  {
+    "nome": "Supino reto halteres",
+    "imagem": "supino-reto-halteres.jpg"
+  },
+  {
+    "nome": "Supino maquina convergente",
+    "imagem": "supino-maquina-convergente.jpg"
+  },
+  {
+    "nome": "Supino smith",
+    "imagem": "supino-smith.jpg"
+  },
+  {
+    "nome": "Supino inclinado barra",
+    "imagem": "supino-inclinado-barra.jpg"
+  },
+  {
+    "nome": "Supino inclinado halteres",
+    "imagem": "supino-inclinado-halteres.jpg"
+  },
+  {
+    "nome": "Supino inclinado maquina",
+    "imagem": "supino-inclinado-maquina.jpg"
+  },
+  {
+    "nome": "Supino declinado barra",
+    "imagem": "supino-declinado-barra.jpg"
+  },
+  {
+    "nome": "Supino declinado halteres",
+    "imagem": "supino-declinado-halteres.jpg"
+  },
+  {
+    "nome": "Supino declinado maquina",
+    "imagem": "supino-declinado-maquina.jpg"
+  },
+  {
+    "nome": "Crossover polia alta",
+    "imagem": "crossover-polia-alta.jpg"
+  },
+  {
+    "nome": "Crossover polia baixa",
+    "imagem": "crossover-polia-baixa.jpg"
+  },
+  {
+    "nome": "Crucifixo reto halteres",
+    "imagem": "crucifixo-reto-halteres.jpg"
+  },
+  {
+    "nome": "Crucifixo inclinado halteres",
+    "imagem": "crucifixo-inclinado-halteres.jpg"
+  },
+  {
+    "nome": "Crucifixo declinado halteres",
+    "imagem": "crucifixo-declinado-halteres.jpg"
+  },
+  {
+    "nome": "Crucifixo polia alta",
+    "imagem": "crucifixo-polia-alta.jpg"
+  },
+  {
+    "nome": "Crucifixo polia baixa",
+    "imagem": "crucifixo-polia-baixa.jpg"
+  },
+  {
+    "nome": "Voador",
+    "imagem": "voador.jpg"
+  },
+  {
+    "nome": "Voador inverso",
+    "imagem": "voador-inverso.jpg"
+  },
+  {
+    "nome": "Flexao solo",
+    "imagem": "flexao-solo.jpg"
+  },
+  {
+    "nome": "Flexao apoio elevado",
+    "imagem": "flexao-apoio-elevado.jpg"
+  },
+  {
+    "nome": "Flexao barra paralela",
+    "imagem": "flexao-barra-paralela.jpg"
+  },
+  {
+    "nome": "Mergulho paralelas",
+    "imagem": "mergulho-paralelas.jpg"
+  },
+  {
+    "nome": "Pullover halter",
+    "imagem": "pullover-halter.jpg"
+  },
+  {
+    "nome": "Pullover maquina",
+    "imagem": "pullover-maquina.jpg"
+  },
+  {
+    "nome": "Supino pegada fechada",
+    "imagem": "supino-pegada-fechada.jpg"
+  },
+  {
+    "nome": "Supino halteres pegada neutra",
+    "imagem": "supino-halteres-pegada-neutra.jpg"
+  },
+  {
+    "nome": "Supino unilateral halter",
+    "imagem": "supino-unilateral-halter.jpg"
+  },
+  {
+    "nome": "Press peito maquina",
+    "imagem": "press-peito-maquina.jpg"
+  },
+  {
+    "nome": "Crossover unilateral",
+    "imagem": "crossover-unilateral.jpg"
+  }
+]
