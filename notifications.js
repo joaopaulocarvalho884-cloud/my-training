@@ -5,7 +5,7 @@
     const profile = document.getElementById("home");
     if (!profile || document.getElementById("pushPanel")) return;
 
-    const panel = document.createElement("div");
+    const panel = document.createElement("details");
     panel.id = "pushPanel";
     panel.className = "panel";
 
@@ -13,6 +13,16 @@
       <style>
         #pushPanel {
           margin-top: 12px;
+          min-width:0;max-width:100%;box-sizing:border-box;
+        }
+        #pushPanel summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:800;cursor:pointer;padding:8px 0;}
+        #pushPanel summary::-webkit-details-marker{display:none}
+        #pushPanel summary::after{content:"+";opacity:.7}
+        #pushPanel[open] summary::after{content:"−"}
+        #pushPanel input:not([type="checkbox"]),#pushPanel select{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;}
+        #pushPanel input[type="time"]{-webkit-appearance:none;appearance:none;}
+        #pushPanel input[type="time"]::-webkit-date-and-time-value{min-width:0;text-align:center;}
+        #pushPanel .water-settings{min-width:0;max-width:100%;overflow:hidden;
         }
         #pushPanel .push-btn {
           width: 100%;
@@ -75,6 +85,7 @@
         }
       </style>
 
+      <summary>Hidratação</summary>
       <h3>🔔 Notificações</h3>
       <p>Personalize seus lembretes.</p>
 
