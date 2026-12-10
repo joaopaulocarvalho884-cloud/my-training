@@ -81,10 +81,171 @@ function openDayDialog(){document.getElementById('dayName').value='';document.ge
 function createDay(){const n=document.getElementById('dayName').value.trim();if(!n)return notify('Digite um nome para o treino.');data.days.push({id:uid(),name:n,exercises:[]});data.selectedDay=data.days.length-1;document.getElementById('dayDialog').close();save();notify('Treino criado!')}
 function useDay(i){if(Object.values(checked).some(Boolean)&&!confirm("Iniciar outro treino? O progresso não finalizado será perdido."))return;data.selectedDay=i;save();beginWorkout()}function chooseDay(i){data.selectedDay=i;save();notify('Treino selecionado.')}function duplicateDay(i){const source=data.days[i];if(!source)return;const copy={id:uid(),name:source.name+' (cópia)',exercises:source.exercises.map(e=>({...e,id:uid()}))};data.days.splice(i+1,0,copy);data.selectedDay=i+1;save();notify('Treino duplicado. Você pode editar a cópia livremente.')}function deleteDay(i){if(!confirm('Excluir este treino e seus exercícios?'))return;data.days.splice(i,1);data.selectedDay=0;save()}function deleteExercise(i,eid){data.days[i].exercises=data.days[i].exercises.filter(e=>e.id!==eid);save()}
 function addExercise(){const i=Number(document.getElementById('exerciseDay').value),n=document.getElementById('exerciseName').value.trim(),s=Number(document.getElementById('exerciseSets').value)||3,r=document.getElementById('exerciseReps').value.trim()||'8–12';if(!data.days[i]||!n)return notify('Escolha um treino e informe o exercício.');data.days[i].exercises.push({id:uid(),name:n,sets:s,reps:r});document.getElementById('exerciseName').value='';save();notify('Exercício adicionado.')}
-function beginWorkout(){if(!data.days.length){showView('plan');notify('Crie seu treino antes de começar.');return}activeDay=Math.min(data.selectedDay,data.days.length-1);checked={};cardioPhoto='';document.getElementById('didCardio').checked=false;document.getElementById('cardioFields').classList.add('hide');document.getElementById('cardioPhotoPreview').innerHTML='';document.getElementById('cardioGallery').value='';document.getElementById('cardioCamera').value='';resetTimer();renderSession();showView('session')}
-function renderSession(){const d=data.days[activeDay];if(!d)return;document.getElementById('sessionTitle').textContent=d.name;const c=Object.values(checked).filter(Boolean).length;document.getElementById('sessionCount').textContent=c+'/'+d.exercises.length;document.getElementById('sessionProgress').style.width=(d.exercises.length?c/d.exercises.length*100:0)+'%';document.getElementById('sessionExercises').innerHTML=d.exercises.length?d.exercises.map(e=>'<div class="exercise"><input type="checkbox" '+(checked[e.id]?'checked':'')+' onchange="markExercise(\''+e.id+'\',this.checked)"><div class="details"><b>'+esc(e.name)+'</b><small>'+e.sets+' séries • '+esc(e.reps)+' reps</small></div><input class="weight" type="number" min="0" step=".5" placeholder="kg" onchange="recordLoad(\''+e.id+'\',\''+esc(e.name)+'\',this.value)"></div>').join(''):'<div class="empty">Este treino ainda não tem exercícios. Volte à ficha para adicionar.</div>'}
-function markExercise(e,v){checked[e]=v;renderSession()}function recordLoad(e,n,v){if(v==='')return;data.loads.push({id:e,name:n,weight:Number(v),date:new Date().toISOString()});localStorage.setItem(KEY,JSON.stringify(data));notify('Carga registrada.')}
-function finishWorkout(){const d=data.days[activeDay];if(!d)return;const completed=Object.values(checked).filter(Boolean).length,did=document.getElementById('didCardio').checked;let cardio={done:false};if(did){const type=document.getElementById('cardioType').value,minutes=Number(document.getElementById('cardioMinutes').value);if(!type||!minutes||minutes<1)return notify('Informe modalidade e duração do cardio.');cardio={done:true,type:type,minutes:minutes,intensity:document.getElementById('cardioIntensity').value,photo:cardioPhoto||''}}if(!completed&&!did)return notify('Marque exercícios ou registre o cardio.');data.history.unshift({id:uid(),day:d.name,date:new Date().toISOString(),completed:completed,total:d.exercises.length,cardio:cardio});save();showView('history');notify('Sessão salva com sucesso!')}
+function beginWorkout(){
+  if(!data.days.length){
+    showView('plan');
+    notify('Crie seu treino antes de começar.');
+    return;
+  }
+
+  const nextDay=Math.min(
+    data.selectedDay,data.days.length-1
+  );
+
+  if(activeDay!==nextDay){
+    checked={};
+    cardioPhoto='';
+    resetTimer();
+  }
+
+  activeDay=nextDay;
+
+  try{
+    const saved=JSON.parse(
+      localStorage.getItem(KEY+'_activeWorkout')
+      || 'null'
+    );
+
+    if(saved && saved.dayId===data.days[activeDay].id){
+      checked=saved.checked||{};
+    }else{
+      checked={};
+    }
+  }catch(e){
+    checked={};
+  }
+
+  saveWorkoutProgress();
+  renderSession();
+  showView('session');
+}
+function renderSession(){
+  const d=data.days[activeDay];
+  if(!d)return;
+
+  document.getElementById('sessionTitle').textContent=d.name;
+
+  const c=d.exercises.filter(e=>checked[e.id]).length;
+
+  document.getElementById('sessionCount').textContent=c+'/'+d.exercises.length;
+
+  document.getElementById('sessionProgress').style.width=(d.exercises.length?c/d.exercises.length*100:0)+'%';
+
+  document.getElementById('sessionExercises').innerHTML=d.exercises.map(e=>{
+    const last=[...data.loads].reverse().find(l=>l.id===e.id);
+
+    return `<div class="exercise">
+      <input type="checkbox"
+        ${checked[e.id]?'checked':''}
+        onchange="markExercise('${e.id}',this.checked)">
+      <div class="details">
+        <b>${esc(e.name)}</b>
+        <small>${e.sets} séries • ${esc(e.reps)} reps</small>
+      </div>
+      <input class="weight" type="number"
+        min="0" step=".5" placeholder="kg"
+        value="${last?last.weight:''}"
+        onchange="recordLoad('${e.id}',this.parentElement.querySelector('b').textContent,this.value)">
+    </div>`;
+  }).join('');
+}
+function saveWorkoutProgress(){
+  const d=data.days[activeDay];
+  if(!d)return;
+
+  localStorage.setItem(
+    KEY+'_activeWorkout',
+    JSON.stringify({
+      dayId:d.id,
+      checked:checked
+    })
+  );
+}
+
+function markExercise(e,v){
+  checked[e]=v;
+  saveWorkoutProgress();
+  renderSession();
+}
+
+function recordLoad(e,n,v){
+  if(v==='')return;
+
+  const weight=Number(v);
+  if(!Number.isFinite(weight)||weight<0)return;
+
+  data.loads.push({
+    id:e,
+    name:n,
+    weight:weight,
+    date:new Date().toISOString()
+  });
+
+  localStorage.setItem(KEY,JSON.stringify(data));
+  saveWorkoutProgress();
+  notify('Carga registrada.');
+}
+function finishWorkout(){
+  const d=data.days[activeDay];
+  if(!d)return;
+
+  const completed=d.exercises.filter(
+    e=>checked[e.id]
+  ).length;
+
+  const did=document.getElementById('didCardio').checked;
+
+  let cardio={done:false};
+
+  if(did){
+    const type=document.getElementById('cardioType').value;
+    const minutes=Number(document.getElementById('cardioMinutes').value);
+
+    if(!type||!minutes||minutes<1){
+      return notify('Informe modalidade e duração do cardio.');
+    }
+
+    cardio={
+      done:true,
+      type:type,
+      minutes:minutes,
+      intensity:document.getElementById('cardioIntensity').value,
+      photo:cardioPhoto||''
+    };
+  }
+
+  if(!completed&&!did){
+    return notify('Marque exercícios ou registre o cardio.');
+  }
+
+  data.history.unshift({
+    id:uid(),
+    day:d.name,
+    date:new Date().toISOString(),
+    completed:completed,
+    total:d.exercises.length,
+    cardio:cardio
+  });
+
+  save();
+
+  checked={};
+  cardioPhoto='';
+
+  localStorage.removeItem(KEY+'_activeWorkout');
+
+  document.getElementById('didCardio').checked=false;
+  document.getElementById('cardioFields').classList.add('hide');
+  document.getElementById('cardioPhotoPreview').innerHTML='';
+  document.getElementById('cardioMinutes').value='';
+  document.getElementById('cardioGallery').value='';
+  document.getElementById('cardioCamera').value='';
+
+  resetTimer();
+
+  showView('history');
+  notify('Sessão salva com sucesso!');
+}
 function toggleCardioFields(){document.getElementById('cardioFields').classList.toggle('hide',!document.getElementById('didCardio').checked)}
 function compressImage(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.76))};im.src=r.result};r.readAsDataURL(file)}
 function loadCardioPhoto(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return notify('Escolha uma imagem.');compressImage(f,src=>{cardioPhoto=src;document.getElementById('cardioPhotoPreview').innerHTML='<img class="photo" src="'+src+'" alt="Foto do cardio"><button class="btn small danger" onclick="removeCardioPhoto()">Remover foto</button>'})}
