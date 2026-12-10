@@ -2,7 +2,7 @@
   const VAPID = "BB_Fu3sDjaWVePfYfSzc-FKs_8mJEeZXyS3rb2v6dXO92tIXtQEokApfyG2ahm3_0Jy-oGgGja-2qBOCXYbM4VU";
 
   function setup() {
-    const profile = document.getElementById("profile");
+    const profile = document.getElementById("home");
     if (!profile || document.getElementById("pushPanel")) return;
 
     const panel = document.createElement("div");
@@ -116,6 +116,8 @@
         <label for="waterAmount">Quantidade consumida (ml)</label><input id="waterAmount" type="number" min="1" max="3000" value="250">
         <button class="push-btn" id="waterAdd" type="button">Registrar água</button>
         <button class="push-btn push-secondary" id="waterUndo" type="button">Desfazer último registro</button>
+        <button class="push-btn push-secondary" id="waterReset" type="button">Zerar consumo de hoje</button>
+        <p class="note">O contador reinicia automaticamente à meia-noite.</p>
 
         <label>
           <input type="checkbox" id="waterEnabled">
@@ -147,19 +149,22 @@
       <p id="pushStatus" role="status"></p>
     `;
 
-    profile.appendChild(panel);
+    profile.insertBefore(panel, profile.querySelector(".hero")?.nextSibling || null);
 
     const el = id => document.getElementById(id);
     const status = el("pushStatus");
 
     const waterKey=()=> "myTrainingWater:"+ (window.trainingAuth?.currentUser?.uid||"");
-    const dayKey=()=>new Date().toLocaleDateString("en-CA");
+    const dayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
     function readWater(){try{const x=JSON.parse(localStorage.getItem(waterKey())||"{}");return {goal:Number(x.goal)||2000,entries:x.day===dayKey()&&Array.isArray(x.entries)?x.entries:[]}}catch{return {goal:2000,entries:[]}}}
     function writeWater(x){if(!window.trainingAuth?.currentUser)return;localStorage.setItem(waterKey(),JSON.stringify({...x,day:dayKey()}));renderWater()}
     function renderWater(){const x=readWater(),total=x.entries.reduce((a,b)=>a+b,0);el("waterGoal").value=x.goal;el("waterTotal").textContent=total+" ml";el("waterProgress").textContent="Meta: "+x.goal+" ml · "+Math.round(total/x.goal*100)+"%";el("waterFill").style.height=Math.min(100,total/x.goal*100)+"%"}
     el("waterGoal").onchange=()=>{const n=Number(el("waterGoal").value);if(n>=100&&n<=20000){const x=readWater();x.goal=n;writeWater(x)}else renderWater()};
     el("waterAdd").onclick=()=>{const n=Number(el("waterAmount").value);if(n>0&&n<=3000){const x=readWater();x.entries.push(n);writeWater(x)}};
     el("waterUndo").onclick=()=>{const x=readWater();x.entries.pop();writeWater(x)};
+    el("waterReset").onclick=()=>{if(confirm("Zerar todo o consumo de água de hoje?")){const x=readWater();x.entries=[];writeWater(x)}};
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderWater()});
+    window.addEventListener("pageshow",renderWater);
     let lastWaterKey="";
     setInterval(()=>{const k=waterKey()+dayKey();if(k!==lastWaterKey){lastWaterKey=k;renderWater()}},1000);
     renderWater();
