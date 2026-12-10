@@ -97,19 +97,97 @@ function exportData(){const b=new Blob([JSON.stringify(data,null,2)],{type:'appl
 function clearData(){if(!confirm('Apagar todos os treinos e registros salvos neste aparelho?'))return;data=JSON.parse(JSON.stringify(emptyData));localStorage.removeItem(KEY);renderAll();notify('Dados apagados.')}
 function formatTimer(){const m=Math.floor(timer/60),s=timer%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
 let timerDeadline = 0;
+let remoteJob = null;
+let remoteQueue = Promise.resolve();
+let remoteVersion = 0;
+
+const TIMER_SERVER =
+  'https://my-training-timer.joaopaulocarvalho884.workers.dev';
+
+timer = 120;
+formatTimer();
+
+async function timerRequest(path, body, user) {
+  if (!user) throw new Error('Entre na sua conta.');
+
+  const token = await user.getIdToken();
+
+  const response = await fetch(TIMER_SERVER + path, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token
+    },
+    body: JSON.stringify(body)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || 'Erro no servidor.');
+  }
+
+  return result;
+}
+
+function syncRemoteTimer(deadline = 0) {
+  const version = ++remoteVersion;
+  const user = window.trainingAuth?.currentUser;
+
+  remoteQueue = remoteQueue.catch(() => {}).then(async () => {
+    if (remoteJob) {
+      await timerRequest('/cancel', {
+        messageId: remoteJob.messageId,
+        proof: remoteJob.proof
+      }, remoteJob.user);
+
+      remoteJob = null;
+    }
+
+    if (version !== remoteVersion || !deadline) return;
+
+    const seconds = Math.ceil(
+      (deadline - Date.now()) / 1000
+    );
+
+    if (seconds <= 0) return;
+
+    if (Notification.permission !== 'granted') return;
+
+    const result = await timerRequest('/schedule', {
+      seconds
+    }, user);
+
+    remoteJob = { ...result, user, deadline };
+
+  }).catch(error => {
+    console.error(error);
+    notify('Aviso remoto não confirmado.');
+  });
+}
 
 function updateRestTimer() {
   if (!timerInterval) return;
 
-  timer = Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000));
+  timer = Math.max(0, Math.ceil(
+    (timerDeadline - Date.now()) / 1000
+  ));
+
   formatTimer();
 
   if (timer === 0) {
+    const scheduled = remoteJob &&
+      remoteJob.deadline === timerDeadline;
+
     clearInterval(timerInterval);
     timerInterval = null;
     timerDeadline = 0;
 
-    document.getElementById('timerButton').textContent = 'Iniciar';
+    if (scheduled) remoteJob = null;
+
+    document.getElementById(
+      'timerButton'
+    ).textContent = 'Iniciar';
 
     if (preferences.vibration && navigator.vibrate) {
       try {
@@ -119,15 +197,17 @@ function updateRestTimer() {
 
     notify('Descanso finalizado!');
 
-    if ('Notification' in window &&
+    if (!scheduled &&
+        'Notification' in window &&
         Notification.permission === 'granted' &&
         'serviceWorker' in navigator) {
-      navigator.serviceWorker.ready.then(registration => {
-        return registration.showNotification('My Training', {
+
+      navigator.serviceWorker.ready.then(registration =>
+        registration.showNotification('My Training', {
           body: 'Descanso finalizado! Hora da próxima série.',
           tag: 'rest-timer'
-        });
-      }).catch(console.error);
+        })
+      ).catch(console.error);
     }
   }
 }
@@ -135,28 +215,52 @@ function updateRestTimer() {
 function toggleTimer() {
   if (timerInterval) {
     updateRestTimer();
+
     if (!timerInterval) return;
+
     clearInterval(timerInterval);
     timerInterval = null;
     timerDeadline = 0;
-    document.getElementById('timerButton').textContent = 'Continuar';
+
+    syncRemoteTimer();
+
+    document.getElementById(
+      'timerButton'
+    ).textContent = 'Continuar';
+
     return;
   }
 
-  if (timer <= 0) timer = 90;
+  if (timer <= 0) timer = 120;
 
+  timer = Math.min(timer, 3600);
   timerDeadline = Date.now() + timer * 1000;
-  document.getElementById('timerButton').textContent = 'Pausar';
+
+  document.getElementById(
+    'timerButton'
+  ).textContent = 'Pausar';
+
   timerInterval = setInterval(updateRestTimer, 250);
+
+  syncRemoteTimer(timerDeadline);
   updateRestTimer();
 }
 
 function adjustTimer(n) {
   if (timerInterval) {
-    timerDeadline += n * 1000;
+    timerDeadline = Math.min(
+      Date.now() + 3600000,
+      timerDeadline + n * 1000
+    );
+
+    syncRemoteTimer(
+      timerDeadline > Date.now() ? timerDeadline : 0
+    );
+
     updateRestTimer();
+
   } else {
-    timer = Math.max(0, timer + n);
+    timer = Math.min(3600, Math.max(0, timer + n));
     formatTimer();
   }
 }
@@ -165,9 +269,14 @@ function resetTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
   timerDeadline = 0;
-  timer = 90;
+  timer = 120;
+
+  syncRemoteTimer();
   formatTimer();
-  document.getElementById('timerButton').textContent = 'Iniciar';
+
+  document.getElementById(
+    'timerButton'
+  ).textContent = 'Iniciar';
 }
 
 document.addEventListener('visibilitychange', () => {
