@@ -526,7 +526,7 @@ el('authReset').onclick=async()=>{try{await sendPasswordResetEmail(auth,el('auth
 const db=getFirestore(app);window.syncProfile=async()=>{const u=auth.currentUser;if(!u)return;try{await setDoc(doc(db,'profiles',u.uid),data.profile,{merge:true});notify('Perfil sincronizado.')}catch(e){notify('Perfil salvo neste aparelho; sincronização indisponível.')}};window.loadCloudProfile=async u=>{try{const snap=await getDoc(doc(db,'profiles',u.uid));if(auth.currentUser?.uid!==u.uid)return;if(snap.exists()){data.profile={...data.profile,...snap.data()};save();renderProfile();if(data.profile.weight&&data.profile.height&&data.profile.goal&&document.getElementById('profile').classList.contains('active'))showView('home')}}catch(e){console.warn('Perfil remoto indisponível',e)}};
 onAuthStateChanged(auth,user=>{resetTimer();checked={};activeDay=0;cardioPhoto='';weekDraft=[];el('weeklyText').value='';el('weekPreview').textContent='';el('weekSave').hidden=true;el('ocrReview').classList.add('hide');el('authGate').hidden=!!user;document.querySelector('main').hidden=!user;document.querySelector('nav').hidden=!user;el('authSubmit').disabled=false;el('authPassword').value='';if(user){KEY='myTraining_pro_v1_'+user.uid;data=loadData();if(!data.profile.name&&user.displayName)data.profile.name=user.displayName;save();showView(data.profile.weight&&data.profile.height&&data.profile.goal?'home':'profile');if(window.loadCloudProfile)window.loadCloudProfile(user)}else{KEY='myTraining_pro_v1_pending';data=JSON.parse(JSON.stringify(emptyData));msg('Entre ou crie sua conta.')}});
 </script>
-<script src="assistant-v16.js?v=36"></script>
+<script src="assistant-v16.js?v=37"></script>
 
 <script type="module" src="./notifications.js?v=3"></script>
 </body>
