@@ -245,7 +245,11 @@
 
         localStorage.setItem("myTrainingPushToken", token);
 
-        status.textContent = "Notificações ativadas!";
+        const dbSdk=await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+        const user=window.trainingAuth?.currentUser;
+        if(!user)throw new Error("Entre na sua conta primeiro.");
+        await dbSdk.setDoc(dbSdk.doc(dbSdk.getFirestore(window.trainingFirebaseApp),"reminders",user.uid),{token,updatedAt:dbSdk.serverTimestamp()},{merge:true});
+        status.textContent = "Notificações ativadas e dispositivo sincronizado!";
         el("enablePush").textContent = "✓ Notificações ativadas";
 
       } catch(error) {
@@ -343,7 +347,7 @@ async function connectReminderCloud() {
       for(const id of ["waterInterval","waterStart","waterEnd","workoutTime"]){if(p[id]!=null)document.getElementById(id).value=String(p[id]);}
       for(const id of ["waterEnabled","workoutEnabled"]){document.getElementById(id).checked=!!p[id];}
       if(Array.isArray(p.days)){document.querySelectorAll(".push-day").forEach(b=>{if(b.classList.contains("active")!==p.days.includes(Number(b.dataset.day)))b.click()})}
-      if(p.token)localStorage.setItem("myTrainingPushToken",p.token);
+      
     }catch(e){status.textContent="Não foi possível carregar os lembretes da conta."}
   });
   const originalSave = button.onclick;
