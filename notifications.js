@@ -106,8 +106,16 @@
         <input type="time" id="workoutTime" value="18:00">
       </div>
 
-      <div class="push-section">
+      <div class="push-section water-settings">
         <h3>💧 Hidratação</h3>
+        <div style="display:flex;align-items:center;gap:20px;margin:16px 0">
+          <div style="width:64px;height:112px;border:2px solid #579bdc;border-radius:15px;overflow:hidden;position:relative;flex-shrink:0" role="img" aria-label="Garrafa de água"><div id="waterFill" style="position:absolute;bottom:0;width:100%;background:#459de5;height:0%;transition:height .2s"></div></div>
+          <div><strong id="waterTotal">0 ml</strong><p id="waterProgress" class="note"></p></div>
+        </div>
+        <label for="waterGoal">Meta diária (ml)</label><input id="waterGoal" type="number" min="100" max="20000" step="50" value="2000">
+        <label for="waterAmount">Quantidade consumida (ml)</label><input id="waterAmount" type="number" min="1" max="3000" value="250">
+        <button class="push-btn" id="waterAdd" type="button">Registrar água</button>
+        <button class="push-btn push-secondary" id="waterUndo" type="button">Desfazer último registro</button>
 
         <label>
           <input type="checkbox" id="waterEnabled">
@@ -119,8 +127,10 @@
         <select id="waterInterval">
           <option value="30">A cada 30 minutos</option>
           <option value="60">A cada 1 hora</option>
+          <option value="90">A cada 1h30</option>
           <option value="120" selected>A cada 2 horas</option>
           <option value="180">A cada 3 horas</option>
+          <option value="240">A cada 4 horas</option>
         </select>
 
         <label>Início dos lembretes</label>
@@ -131,7 +141,7 @@
       </div>
 
       <button class="push-btn" id="savePush">
-        Salvar preferências
+        Salvar lembretes
       </button>
 
       <p id="pushStatus" role="status"></p>
@@ -142,6 +152,17 @@
     const el = id => document.getElementById(id);
     const status = el("pushStatus");
 
+    const waterKey=()=> "myTrainingWater:"+ (window.trainingAuth?.currentUser?.uid||"");
+    const dayKey=()=>new Date().toLocaleDateString("en-CA");
+    function readWater(){try{const x=JSON.parse(localStorage.getItem(waterKey())||"{}");return {goal:Number(x.goal)||2000,entries:x.day===dayKey()&&Array.isArray(x.entries)?x.entries:[]}}catch{return {goal:2000,entries:[]}}}
+    function writeWater(x){if(!window.trainingAuth?.currentUser)return;localStorage.setItem(waterKey(),JSON.stringify({...x,day:dayKey()}));renderWater()}
+    function renderWater(){const x=readWater(),total=x.entries.reduce((a,b)=>a+b,0);el("waterGoal").value=x.goal;el("waterTotal").textContent=total+" ml";el("waterProgress").textContent="Meta: "+x.goal+" ml · "+Math.round(total/x.goal*100)+"%";el("waterFill").style.height=Math.min(100,total/x.goal*100)+"%"}
+    el("waterGoal").onchange=()=>{const n=Number(el("waterGoal").value);if(n>=100&&n<=20000){const x=readWater();x.goal=n;writeWater(x)}else renderWater()};
+    el("waterAdd").onclick=()=>{const n=Number(el("waterAmount").value);if(n>0&&n<=3000){const x=readWater();x.entries.push(n);writeWater(x)}};
+    el("waterUndo").onclick=()=>{const x=readWater();x.entries.pop();writeWater(x)};
+    let lastWaterKey="";
+    setInterval(()=>{const k=waterKey()+dayKey();if(k!==lastWaterKey){lastWaterKey=k;renderWater()}},1000);
+    renderWater();
     let selectedDays = [1,2,3,4,5];
 
     function renderDays() {
@@ -308,6 +329,18 @@ async function connectReminderCloud() {
 
   if (!button || !status) return;
 
+  authSdk.onAuthStateChanged(auth,async user=>{
+    if(!user)return;
+    try{
+      const snap=await dbSdk.getDoc(dbSdk.doc(db,"reminders",user.uid));
+      if(!snap.exists()||auth.currentUser?.uid!==user.uid)return;
+      const p=snap.data();
+      for(const id of ["waterInterval","waterStart","waterEnd","workoutTime"]){if(p[id]!=null)document.getElementById(id).value=String(p[id]);}
+      for(const id of ["waterEnabled","workoutEnabled"]){document.getElementById(id).checked=!!p[id];}
+      if(Array.isArray(p.days)){document.querySelectorAll(".push-day").forEach(b=>{if(b.classList.contains("active")!==p.days.includes(Number(b.dataset.day)))b.click()})}
+      if(p.token)localStorage.setItem("myTrainingPushToken",p.token);
+    }catch(e){status.textContent="Não foi possível carregar os lembretes da conta."}
+  });
   const originalSave = button.onclick;
 
   button.onclick = async () => {
